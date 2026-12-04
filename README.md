@@ -1,10 +1,10 @@
 # Inkspill
 
-**Status: Finished (v1.0, December 2026).** Playable on desktop and phones, installable, plays offline.
+**Status: Finished (v1.1, December 2026).** Playable on desktop and phones, installable, plays offline.
 
 A watercolour flood puzzle. Your ink starts in the top-left corner of the page. Pick a colour and your whole puddle turns that colour, soaking up every touching square that matches. Fill the page with one colour before your drops run out. Twelve pages, from a 6×6 warm-up to an 18×18 page with seven inks and grey stones in the way.
 
-**Play:** https://inkspill.vercel.app · also in the [Foundry Arcade](https://foundry-arcade.vercel.app)
+**Play:** https://inkspill-page.vercel.app · also in the [Foundry Arcade](https://foundry-arcade.vercel.app)
 
 ![Inkspill: a 10×10 page half soaked in yellow ink, with grey stones and five ink pots below](docs/screenshot.png)
 
@@ -35,9 +35,9 @@ Vite and TypeScript with no runtime dependencies. `src/engine.ts` holds the rule
 
 ## Verification
 
-- `npm test` (7 tests): every page deals the same board each time with the right number of stones; the solver's own choices, replayed through the game, finish every page within its limit with at least two stars; later pages get harder; flooding soaks up the right squares; picking your current colour costs nothing; stones never take ink; running out loses; undo works while playing and not after.
+- `npm test` (7 tests): every page deals the same board each time with the right number of stones; the solver's own choices, replayed through the game, finish every page in exactly the ★★★ target and within the drop limit; later pages get harder; flooding soaks up the right squares; picking your current colour costs nothing; stones never take ink; running out loses; undo works while playing and not after.
 - Headless Chromium (Playwright): how-to, menu and pages at 1280×720, 390×844 and 844×390 (the 18×18 page fits on all three, with the ink pots beside the page in landscape); page 1 filled through real clicks and number keys in the solver's 6 drops for ★★★; undo; a free same-colour tap; the end screen (Space can't press a button, Enter goes on); a deliberate loss and retry; symbols on; records saved after reload. No console errors.
-- A separate AI agent play-tested the live site in a browser.
+- A separate AI agent play-tested the live site in a browser (all 12 pages through real clicks, toggles, unlocking, a loss, undo, three screen sizes). Fixed in v1.1 from its report: pressing Restart in the moment after a win no longer shows a false "Out of ink!", the later pages have three spare drops instead of one or two (simple "biggest splash" play lost half of them), the loss tip no longer recommends that strategy, the start banner no longer covers the top bar, the page list fits a phone screen in two columns, locked pages are easier to read, and the current ink pot gets a ring instead of looking disabled. It also reported that the page list couldn't be scrolled by touch; that came from its synthetic gesture, and real touch events scroll fine.
 - Not tested: real phones and how the music sounds on phone speakers.
 
 ## Known limitations

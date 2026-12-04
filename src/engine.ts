@@ -16,14 +16,14 @@ export const PAGES: Page[] = [
   { name: 'Puddle', n: 8, colors: 4, walls: 0, slack: 3, seed: 23 },
   { name: 'Splash', n: 10, colors: 4, walls: 0, slack: 2, seed: 37 },
   { name: 'Rain Garden', n: 10, colors: 5, walls: 6, slack: 2, seed: 41 },
-  { name: 'Ripples', n: 12, colors: 5, walls: 0, slack: 2, seed: 53 },
-  { name: 'Stepping Stones', n: 12, colors: 5, walls: 14, slack: 2, seed: 67 },
-  { name: 'Watercolour', n: 14, colors: 6, walls: 0, slack: 2, seed: 79 },
-  { name: 'Riverbed', n: 14, colors: 6, walls: 20, slack: 1, seed: 83 },
-  { name: 'Big Wash', n: 16, colors: 6, walls: 0, slack: 1, seed: 97 },
-  { name: 'Rockpool', n: 16, colors: 6, walls: 28, slack: 1, seed: 101 },
-  { name: 'Monsoon', n: 18, colors: 6, walls: 18, slack: 1, seed: 113 },
-  { name: 'Masterpiece', n: 18, colors: 7, walls: 24, slack: 1, seed: 127 },
+  { name: 'Ripples', n: 12, colors: 5, walls: 0, slack: 3, seed: 53 },
+  { name: 'Stepping Stones', n: 12, colors: 5, walls: 14, slack: 3, seed: 67 },
+  { name: 'Watercolour', n: 14, colors: 6, walls: 0, slack: 3, seed: 79 },
+  { name: 'Riverbed', n: 14, colors: 6, walls: 20, slack: 3, seed: 83 },
+  { name: 'Big Wash', n: 16, colors: 6, walls: 0, slack: 3, seed: 97 },
+  { name: 'Rockpool', n: 16, colors: 6, walls: 28, slack: 3, seed: 101 },
+  { name: 'Monsoon', n: 18, colors: 6, walls: 18, slack: 3, seed: 113 },
+  { name: 'Masterpiece', n: 18, colors: 7, walls: 24, slack: 3, seed: 127 },
 ];
 
 const nbrs = (i: number, n: number) => {

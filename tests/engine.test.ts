@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PAGES, Spill, WALL, makeCells, region, solveMoves } from '../src/engine';
+import { PAGES, Spill, WALL, bestColor, makeCells, region } from '../src/engine';
 
 describe('pages', () => {
   it('every page deals the same board each time, with walls placed and every cell reachable', () => {
@@ -19,21 +19,11 @@ describe('pages', () => {
       const g = new Spill(p);
       // replay the solver's own choices through the game
       let guard = 0;
-      while (!g.over && guard++ < 200) {
-        const gains = g.gains();
-        // pick by the solver: try each colour and keep the one giving the smallest remaining solve
-        let best = -1, bestLeft = Infinity;
-        gains.forEach((gain, c) => {
-          if (gain <= 0) return;
-          const t = new Spill(p, [...g.cells]); t.pick(c);
-          const left = t.won ? 0 : solveMoves(t.cells, p.n, p.colors);
-          if (left < bestLeft) { bestLeft = left; best = c; }
-        });
-        g.pick(best);
-      }
+      while (!g.over && guard++ < 200) g.pick(bestColor(g.cells, g.n, g.colors));
       expect(g.won).toBe(true);
       expect(g.moves).toBeLessThanOrEqual(g.limit);
-      expect(g.stars()).toBeGreaterThanOrEqual(2);
+      expect(g.moves).toBe(g.par);
+      expect(g.stars()).toBe(3);
     }
   }, 60000);
   it('later pages are bigger or more colourful', () => {

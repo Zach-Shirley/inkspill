@@ -22,6 +22,7 @@ let spill = new Spill(PAGES[0]);
 let cells: HTMLDivElement[] = [];
 let pots: HTMLButtonElement[] = [];
 let busyUntil = 0;
+let finishTimer = 0;
 
 function fit() {
   const landscape = innerWidth > innerHeight && innerHeight < 600;
@@ -108,8 +109,7 @@ function pick(c: number) {
   for (const e of spill.drain()) {
     if (e.type === 'same') sfx('same');
     else if (e.type === 'spill') { sfx('spill', e.color, e.gained.length); paint(e.gained, old); busyUntil = performance.now() + 300; }
-    else if (e.type === 'win') setTimeout(finish, 900);
-    else if (e.type === 'lose') setTimeout(finish, 900);
+    else if (e.type === 'win' || e.type === 'lose') { const done = spill; finishTimer = window.setTimeout(() => { if (spill === done) finish(); }, 900); }
   }
 }
 function undo() {
@@ -117,6 +117,7 @@ function undo() {
 }
 
 function start(i: number) {
+  clearTimeout(finishTimer);
   idx = i;
   spill = new Spill(PAGES[i]);
   hideAll();
@@ -148,7 +149,7 @@ function finish() {
     const left = spill.cells.filter(c => c !== WALL && c !== spill.cells[0]).length;
     $('end-title').textContent = 'Out of ink!';
     $('end-stars').innerHTML = '<i>★★★</i>';
-    $('end-text').innerHTML = `${left} square${left === 1 ? '' : 's'} still unpainted. Try going for the colour that soaks up the most each time, or the one that reaches new areas.`;
+    $('end-text').innerHTML = `${left} square${left === 1 ? '' : 's'} still unpainted. Tip: the biggest splash isn't always best. Look for the colour that opens a path into new parts of the page.`;
     $('end-primary').hidden = true;
     $('end-again').classList.add('primary');
   }
