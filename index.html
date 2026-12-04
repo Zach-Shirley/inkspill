@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#f3ead8" />
+    <meta name="description" content="Inkspill: spill watercolour from the corner of the page and flood it all one colour before your ink runs out." />
+    <meta property="og:title" content="Inkspill" />
+    <meta property="og:description" content="A watercolour flood puzzle. Pick a colour, soak up the page, don't run dry." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Inkspill</title>
+  </head>
+  <body>
+    <main class="game" id="game" hidden>
+      <div class="bar">
+        <div class="pill"><span class="lbl" id="page-name"></span></div>
+        <div class="pill drops" id="drops-pill"><span class="drop-i">💧</span><b id="left">0</b><span class="lbl">left</span></div>
+        <div class="pill par" id="par"></div>
+      </div>
+      <div class="stage">
+        <div class="board" id="board" aria-label="Page"></div>
+        <div class="side">
+          <div class="pots" id="pots" role="group" aria-label="Ink colours"></div>
+          <div class="tools">
+            <button class="chip" id="undo-btn" type="button">↶ Undo</button>
+            <button class="chip" id="restart-btn" type="button">↻ Restart</button>
+            <button class="chip" id="menu-btn" type="button">☰ Pages</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="banner" id="banner"></div>
+
+    <section class="overlay" id="menu">
+      <div class="panel">
+        <h1 class="logo">Ink<span>spill</span></h1>
+        <p class="tag">Flood the whole page one colour before your ink runs out.</p>
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="how-btn" type="button">How to play</button>
+        <div class="toggles">
+          <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
+          <button class="chip" id="sfx-btn" type="button" aria-pressed="true">🔊 Sound</button>
+          <button class="chip" id="sym-btn" type="button" aria-pressed="false">◆ Symbols</button>
+        </div>
+        <p class="records" id="records"></p>
+      </div>
+    </section>
+
+    <section class="overlay" id="pages" hidden>
+      <div class="panel wide">
+        <h2>Pages <span class="stars-total" id="stars-total"></span></h2>
+        <div class="level-grid" id="page-grid"></div>
+        <button class="btn" id="pages-back" type="button">Back</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="how" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li>Your ink starts in the <b>top-left corner</b> (it has a little sparkle).</li>
+          <li>Pick a colour from the ink pots. Your whole puddle turns that colour and <b>soaks up every touching square</b> of the same colour.</li>
+          <li>Fill the <b>whole page</b> with one colour before your drops run out. Grey stones never take ink, so you can ignore them.</li>
+          <li>Fewer drops earn more stars. Undo is free while you're still playing.</li>
+          <li>Keyboard: <b>1–7</b> pick colours, <b>U</b> undoes, <b>R</b> restarts, Esc goes back. Turn on <b>Symbols</b> in the menu if colours are hard to tell apart.</li>
+        </ul>
+        <button class="btn primary" id="how-close" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="end" hidden>
+      <div class="panel">
+        <h2 id="end-title">Page filled!</h2>
+        <div class="end-stars" id="end-stars"></div>
+        <p class="tag" id="end-text"></p>
+        <button class="btn primary" id="end-primary" type="button">Next page</button>
+        <button class="btn" id="end-again" type="button">Try again</button>
+        <button class="btn" id="end-secondary" type="button">Pages</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
